@@ -8,6 +8,7 @@ Dữ liệu (đơn hàng, học viên, từ vựng) để ở **một Supabase r
 2. SQL Editor → chạy lần lượt:
    - `supabase/schema.sql`
    - các file `supabase/update-*.sql` theo thứ tự ngày (10-16 → 10-23 → 10-27 → 10-28 → 11-20)
+   - `supabase/seed-products-tu-zizi.sql` (13 sản phẩm, giá y như zizichinese.com)
    - 7 file seed 5000 từ vựng trong thư mục máy Mac `ZIZICHINESE/5000 tu vung HSK/Supabase (giu kin)/` (file 1 → 7)
 3. Project Settings → API: copy **Project URL** và **Publishable/anon key** → dán vào `assets/site-config.js`.
    (Không dán service_role key vào file này.)
