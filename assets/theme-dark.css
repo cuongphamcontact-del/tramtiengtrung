@@ -209,3 +209,7 @@ footer{background:rgba(5,6,10,.85)!important;border-top:1px solid var(--line)}
 .hs-slide.on .pc.c1{animation-delay:.35s}.hs-slide.on .pc.c2{animation-delay:.2s}.hs-slide.on .pc.c3{animation-delay:.5s}
 @media(max-width:1100px){.hs-covers{--w:168px}}
 @media(max-width:860px){.hs-covers{--w:min(128px,31vw);height:280px}}
+/* nhãn phủ trên ảnh bìa thẻ sản phẩm */
+.thumb .plabel{display:none!important}
+.thumb .pbadge{box-shadow:0 6px 16px -6px rgba(0,0,0,.6)}
+.thumb{background:#0C0E16!important}

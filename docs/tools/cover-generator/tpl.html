@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1200px;height:900px;overflow:hidden;font-family:"Be Vietnam Pro",sans-serif}
+.c{position:relative;width:1200px;height:900px;overflow:hidden;
+ background:radial-gradient(800px 560px at 88% 4%,var(--glow),transparent 62%),radial-gradient(700px 480px at 0% 100%,rgba(232,192,125,.13),transparent 60%),radial-gradient(600px 400px at 70% 110%,rgba(200,22,44,.35),transparent 65%),linear-gradient(160deg,#181B29 0%,#0C0E16 60%,#07080D 100%)}
+.c::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:60px 60px;-webkit-mask-image:radial-gradient(ellipse at 30% 30%,#000 20%,transparent 75%)}
+.stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 14% 22%,rgba(255,255,255,.7),transparent 60%),radial-gradient(1.6px 1.6px at 46% 12%,rgba(255,255,255,.5),transparent 60%),radial-gradient(2px 2px at 62% 70%,rgba(255,230,200,.6),transparent 60%),radial-gradient(1.5px 1.5px at 30% 88%,rgba(255,255,255,.45),transparent 60%),radial-gradient(1.8px 1.8px at 82% 46%,rgba(255,255,255,.5),transparent 60%)}
+.wm{position:absolute;right:250px;top:20px;font-size:var(--wms,560px);font-weight:900;line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px rgba(232,192,125,.16);background:linear-gradient(180deg,rgba(232,192,125,.10),transparent 80%);-webkit-background-clip:text;white-space:nowrap}
+.wm.hz{font-family:"Noto Serif SC",serif;font-size:520px;right:230px;top:40px}
+.ring{position:absolute;right:-120px;bottom:-200px;width:820px;height:820px;border-radius:50%;border:2px solid rgba(232,192,125,.14)}
+.ring.b{width:620px;height:620px;right:-20px;bottom:-100px;border-color:rgba(227,38,58,.22);border-style:dashed}
+.glow{position:absolute;right:60px;bottom:40px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(227,38,58,.45),transparent 65%);filter:blur(30px)}
+.tag{position:absolute;left:64px;top:128px;font-size:26px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;padding:9px 22px;border-radius:99px;background:linear-gradient(180deg,#F0384B,#C8162B);box-shadow:0 10px 26px -8px rgba(227,38,58,.8)}
+.ic{position:absolute;top:52px;width:96px;height:96px;border-radius:24px;display:grid;place-items:center;font-family:"Noto Serif SC",serif;font-size:52px;font-weight:900}
+.ic.a{right:248px;color:#fff;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18)}
+.ic.b{right:64px;color:#241706;background:linear-gradient(180deg,#F7E3B5,#E2B66A 50%,#B98A3E);box-shadow:0 12px 30px -10px rgba(232,192,125,.6)}
+.live .ic.a{background:linear-gradient(180deg,#F0384B,#C8162B);border:0}
+h1{position:absolute;left:64px;top:200px;width:720px;font-size:var(--hs,104px);font-weight:900;line-height:1.02;letter-spacing:-.03em;color:#fff}
+.gd{background:linear-gradient(180deg,#F7E3B5 0%,#E2B66A 45%,#B98A3E 100%);-webkit-background-clip:text;color:transparent}
+.rd{color:#FF5363}
+p{position:absolute;left:64px;top:var(--pt,300px);width:560px;font-size:31px;line-height:1.45;font-weight:500;color:rgba(255,255,255,.7)}
+.ch{position:absolute;left:64px;bottom:64px;display:flex;gap:14px}
+.ch span{font-size:27px;font-weight:800;color:#F5DDAE;padding:10px 20px;border-radius:14px;background:rgba(232,192,125,.10);border:2px solid rgba(232,192,125,.38)}
+.m{position:absolute;right:-6px;bottom:-14px;width:520px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.65))}
+.line{position:absolute;left:64px;top:var(--lt,280px);width:90px;height:5px;border-radius:5px;background:linear-gradient(90deg,#E3263A,transparent)}
+</style></head><body><div class="c" id="c"></div>
+<script>
+function render(d){
+ const [slug,type,tag,h1a,h1b,sub,chips,i1,i2,wm]=d;
+ const c=document.getElementById('c'); c.className='c '+type;
+ c.style.setProperty('--glow', type==='live'?'rgba(227,38,58,.55)':type==='doc'?'rgba(232,150,60,.32)':'rgba(227,38,58,.38)');
+ const long=(h1a+h1b).replace(/&amp;/g,'&').length;
+ const twoLine=long>12;
+ c.style.setProperty('--hs', long>20?'84px':long>12?'94px':'112px');
+ c.style.setProperty('--pt', twoLine?'390px':'300px');
+ c.style.setProperty('--lt', twoLine?'365px':'278px');
+ const hz=/^[一-鿿]$/.test(wm);
+ if(wm.length>3) c.style.setProperty('--wms','300px'); else if(wm.length>1) c.style.setProperty('--wms','420px');
+ const title = type==='live' ? `<span class="rd">${h1a}</span> ${h1b}` : `${h1a} <span class="gd">${h1b}</span>`;
+ c.innerHTML=`<div class="stars"></div><div class="wm ${hz?'hz':''}">${wm}</div><div class="glow"></div><div class="ring"></div><div class="ring b"></div>
+ <div class="tag">${tag}</div><div class="ic a">${i1}</div><div class="ic b">${i2}</div>
+ <h1>${title}</h1><div class="line"></div><p>${sub}</p><div class="ch">${chips.map(x=>`<span>${x}</span>`).join('')}</div>
+ <img class="m" src="zizi-mascot.png">`;
+ const hb=c.querySelector('h1').getBoundingClientRect().bottom;
+ c.querySelector('.line').style.top=(hb+22)+'px'; c.querySelector('p').style.top=(hb+48)+'px';
+}
+</script></body></html>
