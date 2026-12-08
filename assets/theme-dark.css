@@ -215,3 +215,22 @@ footer{background:rgba(5,6,10,.85)!important;border-top:1px solid var(--line)}
 .thumb{background:#0C0E16!important}
 /* TRẠM không bán lớp trực tiếp */
 #truc-tiep{display:none!important}
+/* ===== Chân trang tông tối ===== */
+footer{background:linear-gradient(180deg,rgba(9,10,16,.6),#05060A 40%)!important;color:rgba(255,255,255,.62)!important;border-top:1px solid rgba(255,255,255,.08)!important;position:relative;overflow:hidden}
+footer::before{content:"";position:absolute;left:50%;top:-1px;width:min(720px,80%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(227,38,58,.9),rgba(232,192,125,.8),transparent)}
+footer::after{content:"";position:absolute;left:50%;top:-180px;width:760px;height:360px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(200,22,44,.22),transparent);pointer-events:none}
+footer .wrap{position:relative;z-index:1}
+footer h5{color:#fff!important;position:relative;padding-bottom:10px}
+footer h5::after{content:"";position:absolute;left:0;bottom:0;width:26px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--jade),var(--gold))}
+footer a{color:rgba(255,255,255,.62)!important;opacity:1!important;transition:color .2s,transform .2s}
+footer a:hover{color:#fff!important;transform:translateX(3px)}
+footer .foot-brand p{color:rgba(255,255,255,.6);opacity:1!important}
+footer .foot-brand .brand span{color:#fff!important}
+footer .socials a{color:#fff!important;border-color:rgba(255,255,255,.18)!important;background:rgba(255,255,255,.04)}
+footer .socials a:hover{background:linear-gradient(180deg,#F0384B,#C8162B)!important;border-color:transparent!important;transform:translateY(-2px)}
+footer .foot-legal{color:rgba(255,255,255,.45);opacity:1!important;border-top-color:rgba(255,255,255,.08)!important}
+footer .foot-legal b,footer .foot-legal strong{color:rgba(255,255,255,.7)}
+/* các thanh/nút từng là nền mực đậm */
+.learn-top,.vz-top{background:rgba(7,8,13,.92)!important;color:#fff!important;border-bottom:1px solid var(--line)}
+.chips button.on{background:linear-gradient(180deg,#F0384B,#C8162B)!important;color:#fff!important;border-color:transparent!important}
+.toast{background:#1A1D2B!important;color:#fff!important;border:1px solid var(--line-2)}
