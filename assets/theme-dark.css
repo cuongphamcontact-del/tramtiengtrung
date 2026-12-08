@@ -234,3 +234,10 @@ footer .foot-legal b,footer .foot-legal strong{color:rgba(255,255,255,.7)}
 .learn-top,.vz-top{background:rgba(7,8,13,.92)!important;color:#fff!important;border-bottom:1px solid var(--line)}
 .chips button.on{background:linear-gradient(180deg,#F0384B,#C8162B)!important;color:#fff!important;border-color:transparent!important}
 .toast{background:#1A1D2B!important;color:#fff!important;border:1px solid var(--line-2)}
+/* ===== Logo TRẠM Chinese ===== */
+.brand img.tram{height:46px!important;width:auto!important;max-width:none!important;filter:drop-shadow(0 4px 14px rgba(227,38,58,.25))}
+header .brand img.tram{height:52px!important}
+footer .brand img.tram{height:72px!important}
+.learn-top .brand img.tram,.vz-top .brand img.tram,.adm-side .brand img.tram{height:38px!important}
+.login-card .brand img.tram,.auth-top .brand img.tram{height:56px!important}
+@media(max-width:640px){header .brand img.tram{height:42px!important}}
