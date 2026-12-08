@@ -213,3 +213,5 @@ footer{background:rgba(5,6,10,.85)!important;border-top:1px solid var(--line)}
 .thumb .plabel{display:none!important}
 .thumb .pbadge{box-shadow:0 6px 16px -6px rgba(0,0,0,.6)}
 .thumb{background:#0C0E16!important}
+/* TRẠM không bán lớp trực tiếp */
+#truc-tiep{display:none!important}
