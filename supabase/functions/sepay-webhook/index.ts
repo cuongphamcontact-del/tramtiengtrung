@@ -16,7 +16,7 @@
 //  Deploy:  supabase functions deploy sepay-webhook --no-verify-jwt
 //  Secrets cần set (xem docs/setup-sepay.md):
 //    SUPABASE_SERVICE_ROLE_KEY, SEPAY_WEBHOOK_API_KEY, RESEND_API_KEY,
-//    MAIL_FROM (vd 'ZiZi Chinese <no-reply@tramtiengtrung.vn>'), SITE_URL
+//    MAIL_FROM (vd 'TRẠM tiếng Trung <no-reply@tramtiengtrung.vn>'), SITE_URL
 // ============================================================================
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
@@ -24,7 +24,7 @@ const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const WEBHOOK_KEY = Deno.env.get("SEPAY_WEBHOOK_API_KEY") || "";
 const RESEND_KEY = Deno.env.get("RESEND_API_KEY") || "";
-const MAIL_FROM = Deno.env.get("MAIL_FROM") || "ZiZi Chinese <onboarding@resend.dev>";
+const MAIL_FROM = Deno.env.get("MAIL_FROM") || "TRẠM tiếng Trung <onboarding@resend.dev>";
 const SITE_URL = Deno.env.get("SITE_URL") || "https://tramtiengtrung.vn";
 
 function genPassword() {
@@ -52,7 +52,7 @@ async function sendMail(to: string, subject: string, html: string, log: (n: stri
 function credEmail(name: string, email: string, pass: string, course: string) {
   return `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#243b36">
     <div style="background:#B60C1D;color:#fff;padding:22px;border-radius:14px 14px 0 0">
-      <h2 style="margin:0">ZiZi Chinese · 字字</h2></div>
+      <h2 style="margin:0">TRẠM tiếng Trung</h2></div>
     <div style="border:1px solid #e4efe9;border-top:none;padding:24px;border-radius:0 0 14px 14px">
       <p>Chào ${name || "bạn"}, cảm ơn bạn đã mua <b>${course}</b>! 🎉</p>
       <p>Tài khoản học của bạn đã được <b>kích hoạt tự động</b>. Thông tin đăng nhập:</p>
@@ -70,7 +70,7 @@ function credEmail(name: string, email: string, pass: string, course: string) {
 function unlockEmail(name: string, email: string, course: string) {
   return `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#243b36">
     <div style="background:#B60C1D;color:#fff;padding:22px;border-radius:14px 14px 0 0">
-      <h2 style="margin:0">ZiZi Chinese · 字字</h2></div>
+      <h2 style="margin:0">TRẠM tiếng Trung</h2></div>
     <div style="border:1px solid #e4efe9;border-top:none;padding:24px;border-radius:0 0 14px 14px">
       <p>Chào ${name || "bạn"}, bạn vừa mở khoá thành công <b>${course}</b>! 🎉</p>
       <p>Khoá học đã được thêm vào tài khoản <b>${email}</b> sẵn có của bạn. Đăng nhập như bình thường để vào học:</p>
@@ -228,7 +228,7 @@ Deno.serve(async (req) => {
     }
 
     // --- Tên khoá cho email ---
-    let course = "khoá học ZiZi";
+    let course = "khoá học TRẠM";
     const names = items.map((i: any) => i.name).filter(Boolean);
     if (names.length) course = names.length > 1 ? (names[0] + ` +${names.length - 1} khoá khác`) : names[0];
     else {

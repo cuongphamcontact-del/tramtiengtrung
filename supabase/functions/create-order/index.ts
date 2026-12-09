@@ -157,7 +157,7 @@ Deno.serve(async (req) => {
     }
 
     // 5) Dựng ảnh VietQR động (số tiền + nội dung = mã đơn đã nhúng sẵn)
-    const acctName = encodeURIComponent(bank.account_name || "ZIZI CHINESE");
+    const acctName = encodeURIComponent(bank.account_name || "CONG TY TNHH TRUYEN THONG VA GIAO DUC TRAM DIGITAL");
     const qr_url = `https://img.vietqr.io/image/${bank.bank}-${bank.account_no}-compact2.png` +
       `?amount=${order.amount}&addInfo=${order.code}&accountName=${acctName}`;
 
@@ -166,7 +166,7 @@ Deno.serve(async (req) => {
       code: order.code,
       amount: order.amount,
       qr_url,
-      bank: { bank: bank.bank, account_no: bank.account_no, account_name: bank.account_name || "ZIZI CHINESE" },
+      bank: { bank: bank.bank, account_no: bank.account_no, account_name: bank.account_name || "CONG TY TNHH TRUYEN THONG VA GIAO DUC TRAM DIGITAL" },
       product: { name: itemsOut.length > 1 ? (itemsOut[0].name + " +" + (itemsOut.length - 1) + " món") : itemsOut[0].name, type: itemsOut[0].type },
       items: itemsOut.map((i) => ({ name: i.name, price: i.price, variant: i.variant })),
       base_amount: baseAmount,

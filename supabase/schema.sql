@@ -1,5 +1,5 @@
 -- =====================================================================
--- ZiZi Chinese, Cấu trúc kho dữ liệu (Supabase / PostgreSQL)
+-- TRẠM tiếng Trung, Cấu trúc kho dữ liệu (Supabase / PostgreSQL)
 -- GIAI ĐOẠN 1: bảng + bảo mật RLS + dữ liệu khởi tạo
 --
 -- CÁCH CHẠY:
@@ -385,8 +385,8 @@ on conflict (slug) do nothing;
 
 -- Cấu hình mặc định (sửa lại trong admin / SQL khi có số thật)
 insert into settings (key,value) values
-('bank_info','{"bank":"","account_no":"","account_name":"ZIZI CHINESE"}'),
-('site_meta','{"title":"ZiZi Chinese, Tự học tiếng Trung từ 0 đến HSK6","description":"Học tiếng Trung dễ hiểu, lên trình từ con số 0","og_image":"/assets/zizi-logo.png"}'),
+('bank_info','{"bank":"","account_no":"","account_name":"CONG TY TNHH TRUYEN THONG VA GIAO DUC TRAM DIGITAL"}'),
+('site_meta','{"title":"TRẠM tiếng Trung, Tự học tiếng Trung từ con số 0","description":"Học tiếng Trung dễ hiểu, lên trình từ con số 0","og_image":"/assets/tram-logo.png"}'),
 ('pixels','{"fb_pixel_id":"","tiktok_pixel_id":"","ga4_id":""}'),
 ('events_enabled','{"pageview":true,"viewcontent":true,"initiatecheckout":true,"lead":true,"purchase":true}'),
 ('shipping_default_fee','30000')

@@ -1,0 +1,37 @@
+/* Đổi tên thương hiệu còn sót trong phần nội dung được tạo động (chính sách, thông báo, email...) sang TRẠM tiếng Trung */
+(function () {
+  var RULES = [
+    [/ZIZI CHINESE/g, 'CONG TY TNHH TRUYEN THONG VA GIAO DUC TRAM DIGITAL'],
+    [/ZiZi Chinese/g, 'TRẠM tiếng Trung'],
+    [/ZiZi Tiếng Trung/g, 'TRẠM tiếng Trung'],
+    [/[Bb]é sâu ZiZi/g, 'TRẠM'],
+    [/\bZiZi\b/g, 'TRẠM'],
+    [/\bZIZI10\b/g, 'TRAM10']
+  ];
+  function fix(str) { for (var i = 0; i < RULES.length; i++) str = str.replace(RULES[i][0], RULES[i][1]); return str; }
+  var TEST = /ZiZi|ZIZI CHINESE|ZIZI10/;
+  function walk(root) {
+    if (!root) return;
+    if (root.nodeType === 3) { if (TEST.test(root.nodeValue)) root.nodeValue = fix(root.nodeValue); return; }
+    if (root.nodeType !== 1) return;
+    var tag = root.tagName;
+    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA') return;
+    ['placeholder', 'title', 'alt', 'aria-label'].forEach(function (a) {
+      var v = root.getAttribute && root.getAttribute(a);
+      if (v && TEST.test(v)) root.setAttribute(a, fix(v));
+    });
+    for (var c = root.firstChild; c; c = c.nextSibling) walk(c);
+  }
+  function run() {
+    walk(document.body);
+    if (TEST.test(document.title)) document.title = fix(document.title);
+    new MutationObserver(function (ms) {
+      ms.forEach(function (m) {
+        if (m.type === 'characterData') walk(m.target);
+        else m.addedNodes.forEach(walk);
+      });
+      if (TEST.test(document.title)) document.title = fix(document.title);
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();

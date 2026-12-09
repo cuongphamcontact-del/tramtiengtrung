@@ -23,14 +23,14 @@ function json(body: unknown, status = 200) {
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const RESEND_KEY = Deno.env.get("RESEND_API_KEY") || "";
-const MAIL_FROM = Deno.env.get("MAIL_FROM") || "ZiZi Chinese <onboarding@resend.dev>";
+const MAIL_FROM = Deno.env.get("MAIL_FROM") || "TRẠM tiếng Trung <onboarding@resend.dev>";
 const SITE_URL = Deno.env.get("SITE_URL") || "https://tramtiengtrung.vn";
 
 function resetEmail(link: string) {
   return `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#243b36">
-    <div style="background:#B60C1D;color:#fff;padding:22px;border-radius:14px 14px 0 0"><h2 style="margin:0">ZiZi Chinese · 字字</h2></div>
+    <div style="background:#B60C1D;color:#fff;padding:22px;border-radius:14px 14px 0 0"><h2 style="margin:0">TRẠM tiếng Trung</h2></div>
     <div style="border:1px solid #e4efe9;border-top:none;padding:24px;border-radius:0 0 14px 14px">
-      <p>Bạn vừa yêu cầu <b>đặt lại mật khẩu</b> cho tài khoản ZiZi Chinese.</p>
+      <p>Bạn vừa yêu cầu <b>đặt lại mật khẩu</b> cho tài khoản TRẠM tiếng Trung.</p>
       <p style="text-align:center;margin:22px 0"><a href="${link}" style="background:#B60C1D;color:#fff;text-decoration:none;padding:12px 26px;border-radius:999px;font-weight:700">Đặt mật khẩu mới →</a></p>
       <p style="font-size:13px;color:#5b726b">Link có hạn trong ~1 giờ. Nếu bạn không yêu cầu, bỏ qua email này — mật khẩu của bạn không thay đổi.</p>
     </div></div>`;
@@ -58,7 +58,7 @@ Deno.serve(async (req) => {
         await fetch("https://api.resend.com/emails", {
           method: "POST",
           headers: { "Authorization": `Bearer ${RESEND_KEY}`, "Content-Type": "application/json" },
-          body: JSON.stringify({ from: MAIL_FROM, to: mail, subject: "Đặt lại mật khẩu ZiZi Chinese", html: resetEmail(data.properties.action_link) }),
+          body: JSON.stringify({ from: MAIL_FROM, to: mail, subject: "Đặt lại mật khẩu TRẠM tiếng Trung", html: resetEmail(data.properties.action_link) }),
         });
       } catch (_) { /* ignore */ }
     }

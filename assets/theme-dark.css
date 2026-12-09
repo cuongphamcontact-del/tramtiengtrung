@@ -350,3 +350,33 @@ section.pad{padding:72px 0!important}
 .crumb .back{font-size:inherit!important;padding:0!important;margin:0!important;font-weight:500}
 @media(max-width:860px){.hs-cta .hs-btn{justify-content:center}}
 .flashbar,.flashbar *{font-family:inherit!important}.flashbar .timer{font-weight:700}
+
+/* ===== Rà soát độ tương phản (12/2026) ===== */
+/* nền vàng nhạt kiểu giao diện sáng -> vàng kim trong suốt */
+.bubble.b2,.vz-trial,.vz-chip.due,.vz-pos{background:rgba(232,192,125,.14)!important;color:#F5DDAE!important;border:1px solid rgba(232,192,125,.32)!important}
+.vz-trial p,.vz-trial b,.vz-trial a{color:#F5DDAE!important}
+/* nền đỏ sáng (jade-dark) + chữ trắng -> đỏ đậm hơn */
+.card .pbadge.video,.vz-tab[aria-selected=true],.vz-btn.primary{background:#D21F35!important;color:#fff!important}
+.vz-btn.primary .vz-kbd,.vz-kbd{background:rgba(0,0,0,.3)!important;color:#fff!important;border-color:rgba(255,255,255,.3)!important}
+/* khung video + ô chữ mẫu từng dùng nền "mực" (nay là màu sáng) */
+.player,.player .yt-facade{background:linear-gradient(135deg,#3A0D16,#0C0E16)!important}
+.big-cell{background:linear-gradient(#141725,#0C0E16)!important;border-color:rgba(255,255,255,.35)!important}
+.qr .code{background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/16px 16px!important}
+.qr .bank{background:#0C0E16!important;color:var(--ink)!important;border:1px solid var(--line-2)}
+.adm-login{background:radial-gradient(900px 500px at 50% 100%,rgba(200,22,44,.35),transparent 65%),#07080D!important}
+/* chữ quá tối */
+.vz-back,.vz-top a{color:rgba(255,255,255,.8)!important}
+.vz-top .brand,.learn-top .brand{color:#fff!important}
+.bump-item b,.bump-item .bt b{color:#fff!important}
+.bump-item .bt span,.bump-item small{color:var(--ink-60)!important}
+.vz-lv .pc{opacity:1!important;color:var(--ink-60)!important}
+/* nút trên nền vàng nhạt ở trang chi tiết */
+#bothuOnlineBtn,#tryVocabBtn{background:linear-gradient(180deg,#F7E3B5,#E2B66A 55%,#C99A4C)!important;color:#1A1206!important;border:0!important}
+/* font tiêu đề đơn hàng thống nhất */
+#view-checkout h4,#view-checkout .co-sum h4,#view-checkout [class*="total"] span{font-family:inherit!important}
+/* đảm bảo lề hai bên */
+.wrap{padding-left:max(24px,env(safe-area-inset-left))!important;padding-right:max(24px,env(safe-area-inset-right))!important}
+/* thanh tiện ích chỉ hiện ở các trang bán hàng */
+body.in-learn .topbar,body.in-vocab .topbar,body.in-admin .topbar,body.in-auth .topbar{display:none!important}
+.adm-login input,.login-card input{background:#0C0E16!important;color:#fff!important;border:1px solid var(--line-2)!important}
+.adm-login input::placeholder,.login-card input::placeholder{color:rgba(255,255,255,.4)}

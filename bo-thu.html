@@ -4,7 +4,7 @@
 <title>214 Bộ Thủ</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Noto+Serif+SC:wght@500;700&display=swap">
 <style>
-  /* Layout: học bộ thủ — thanh chế độ trên, nội dung cuộn giữa. Màu thương hiệu ZiZi (ngọc bích + vàng). */
+  /* Layout: học bộ thủ — thanh chế độ trên, nội dung cuộn giữa. Màu thương hiệu TRẠM (ngọc bích + vàng). */
   :root{
     --paper:#FBF7EE; --card:#ffffff; --ink:#2A1A14; --ink-60:#71645c;
     --jade:#B60C1D; --jade-2:#CD2132; --jade-deep:#740611; --jade-tint:#F6DDDF;
@@ -157,11 +157,24 @@
   .qresult .score{font-size:2.4rem;font-weight:800;color:var(--jade-deep)}
   .qresult p{color:var(--ink-60)}
 </style>
+<style id="tram-dark">
+:root,:root[data-theme],:root:not([data-theme="light"]){
+  --paper:#07080D; --card:#11131D; --ink:#F4F1EE; --ink-60:#A3A7B5;
+  --jade:#D21F35; --jade-2:#E3263A; --jade-deep:#FF6B78; --jade-tint:rgba(227,38,58,.15);
+  --gold:#E8C07D; --gold-deep:#E8C07D; --cinnabar:#FF985C;
+  --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14); --shadow:rgba(0,0,0,.5); color-scheme:dark}
+body{background:radial-gradient(900px 500px at 50% 110%,rgba(200,22,44,.25),transparent 60%),#07080D!important}
+header{background:rgba(7,8,13,.92)!important;border-bottom:1px solid rgba(255,255,255,.08);box-shadow:none!important}
+body::before{background:#07080D!important}
+.lockbar{background:linear-gradient(135deg,#2A2212,#3A2D12)!important;color:#F5DDAE!important;border-bottom-color:rgba(232,192,125,.3)!important}
+</style>
+<script>document.documentElement.setAttribute('data-theme','dark')</script>
+
 
 <header>
   <div class="hwrap">
     <span class="logo han">部</span>
-    <div class="htxt"><b>214 Bộ Thủ</b><span id="sub">Đủ 214 bộ · học theo nhóm nét · ZiZi Chinese</span></div>
+    <div class="htxt"><b>214 Bộ Thủ</b><span id="sub">Đủ 214 bộ · học theo nhóm nét · TRẠM tiếng Trung</span></div>
     <div class="prog-mini">Đã thuộc <b id="pNum">0</b>/<span id="pTot">42</span><div class="bar"><i id="pBar"></i></div></div>
   </div>
 </header>
