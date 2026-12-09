@@ -380,3 +380,7 @@ section.pad{padding:72px 0!important}
 body.in-learn .topbar,body.in-vocab .topbar,body.in-admin .topbar,body.in-auth .topbar{display:none!important}
 .adm-login input,.login-card input{background:#0C0E16!important;color:#fff!important;border:1px solid var(--line-2)!important}
 .adm-login input::placeholder,.login-card input::placeholder{color:rgba(255,255,255,.4)}
+/* menu không xuống dòng; màn hình vừa thì chuyển sang nút ☰ */
+.nav-links a{white-space:nowrap}
+@media(max-width:1180px){.nav-links{display:none!important}.burger{display:flex!important}}
+.nav-login,.nav-cta,header .btn{white-space:nowrap}
