@@ -244,7 +244,12 @@ footer .brand img.tram{height:72px!important}
 
 /* =================== KIỂU WEBSITE (bớt chất landing page) =================== */
 /* bỏ máy bay biểu ngữ, popup "vừa mua", thanh đếm ngược, thanh "đã bán %" */
-.flag-plane,#popup,.popup,.flashbar,.sold{display:none!important}
+.flag-plane{display:none!important}
+/* thanh ưu đãi đếm ngược: đỏ - vàng kim theo tông web */
+.flashbar{background:linear-gradient(90deg,#8E0F1F,#D21F35 50%,#8E0F1F)!important;color:#fff!important;border-bottom:1px solid rgba(232,192,125,.35)}
+.flashbar .timer{color:var(--gold-soft)!important}
+.flashbar .timer b,.flashbar .timer span{background:rgba(0,0,0,.35)!important;color:var(--gold)!important;border:1px solid rgba(232,192,125,.35)}
+.sold small{color:var(--ink-60)!important}
 
 /* thanh tiện ích trên cùng */
 .topbar{position:relative;z-index:60;background:#040508;border-bottom:1px solid var(--line);font-size:.78rem;color:rgba(255,255,255,.55)}
@@ -344,3 +349,4 @@ section.pad{padding:72px 0!important}
 .combo-up-in .cu-p{color:#fff!important}
 .crumb .back{font-size:inherit!important;padding:0!important;margin:0!important;font-weight:500}
 @media(max-width:860px){.hs-cta .hs-btn{justify-content:center}}
+.flashbar,.flashbar *{font-family:inherit!important}.flashbar .timer{font-weight:700}
