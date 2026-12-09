@@ -1,4 +1,4 @@
-/* ===== CẤU HÌNH RIÊNG CHO tramtiengtrung.vn =====
+/* ===== CẤU HÌNH RIÊNG CHO tramtiengtrung.com =====
    Sửa 1 file này là cả 3 trang (trang chủ, Bộ thủ, Tiếng Trung KCN) nhận theo.
    Lấy 2 giá trị Supabase ở: Supabase → Project Settings → API
      - SUPABASE_URL : "Project URL"            (vd https://abcxyz.supabase.co)

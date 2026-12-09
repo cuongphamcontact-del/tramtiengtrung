@@ -6,7 +6,7 @@
 
 ## 0. Tóm tắt dự án
 
-Website bán khóa học tiếng Trung và tài liệu, thương hiệu **ZiZi Chinese** (`tramtiengtrung.vn`), thị trường Việt Nam, tiếng Việt.
+Website bán khóa học tiếng Trung và tài liệu, thương hiệu **ZiZi Chinese** (`tramtiengtrung.com`), thị trường Việt Nam, tiếng Việt.
 
 Ba khối chính:
 1. **Web bán hàng** (khách xem, mua) — bắt buộc giao diện mobile-first.
@@ -148,7 +148,7 @@ status enum('pending','packing','shipped','delivered'), updated_at
 
 ## 3. Admin panel — yêu cầu chi tiết
 
-Đường dẫn: **subdomain riêng** `admin.tramtiengtrung.vn` (hoặc `/quan-tri`), **bắt buộc đăng nhập Supabase Auth**, phân quyền theo role `admin`. Không được để bất kỳ trang admin nào truy cập được khi chưa đăng nhập.
+Đường dẫn: **subdomain riêng** `admin.tramtiengtrung.com` (hoặc `/quan-tri`), **bắt buộc đăng nhập Supabase Auth**, phân quyền theo role `admin`. Không được để bất kỳ trang admin nào truy cập được khi chưa đăng nhập.
 
 ### 3.1 Tổng quan
 KPI: doanh thu tháng, số đơn, học viên mới, tỉ lệ chuyển đổi (có % so kỳ trước). Biểu đồ doanh thu 7/30 ngày. Đơn gần đây (realtime). Sản phẩm bán chạy.

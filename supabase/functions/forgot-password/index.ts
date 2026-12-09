@@ -24,7 +24,7 @@ const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const RESEND_KEY = Deno.env.get("RESEND_API_KEY") || "";
 const MAIL_FROM = Deno.env.get("MAIL_FROM") || "TRẠM tiếng Trung <onboarding@resend.dev>";
-const SITE_URL = Deno.env.get("SITE_URL") || "https://tramtiengtrung.vn";
+const SITE_URL = Deno.env.get("SITE_URL") || "https://tramtiengtrung.com";
 
 function resetEmail(link: string) {
   return `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#243b36">

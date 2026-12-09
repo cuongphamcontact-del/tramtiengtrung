@@ -23,10 +23,10 @@ Thứ tự: **Resend → Supabase (functions + secrets + bank_info) → SePay �
 ## PHẦN 1 · Resend — để gửi email đăng nhập (10 phút)
 
 1. Vào `resend.com` → **Sign up** (đăng ký bằng email hoặc Google).
-2. **Xác thực tên miền** (để mail vào Inbox, gửi từ @tramtiengtrung.vn):
-   - Menu trái → **Domains** → **Add Domain** → gõ `tramtiengtrung.vn` → **Add**.
+2. **Xác thực tên miền** (để mail vào Inbox, gửi từ @tramtiengtrung.com):
+   - Menu trái → **Domains** → **Add Domain** → gõ `tramtiengtrung.com` → **Add**.
    - Resend hiện vài bản ghi **DNS** (loại TXT/MX/CNAME). Vào nơi quản lý tên miền
-     `tramtiengtrung.vn` → thêm đúng các bản ghi đó → quay lại Resend bấm **Verify**
+     `tramtiengtrung.com` → thêm đúng các bản ghi đó → quay lại Resend bấm **Verify**
      (có thể chờ 5–30 phút để DNS cập nhật).
    - 👉 *Chưa kịp xác thực? Bỏ qua bước này để test trước* — xem ghi chú ở Phần 3.
 3. **Lấy API key**: menu trái → **API Keys** → **Create API Key** → đặt tên bất kỳ →
@@ -67,8 +67,8 @@ Menu trái → **Edge Functions** → tab **Secrets** (hoặc **Manage secrets**
 | `SUPABASE_SERVICE_ROLE_KEY` | service_role key (Phần 0) |
 | `SEPAY_WEBHOOK_API_KEY` | chuỗi bí mật bạn tự đặt (Phần 0) |
 | `RESEND_API_KEY` | `re_...` (Phần 1) |
-| `MAIL_FROM` | `ZiZi Chinese <no-reply@tramtiengtrung.vn>` |
-| `SITE_URL` | `https://tramtiengtrung.vn` |
+| `MAIL_FROM` | `ZiZi Chinese <no-reply@tramtiengtrung.com>` |
+| `SITE_URL` | `https://tramtiengtrung.com` |
 
 > `SUPABASE_URL` Supabase tự có, KHÔNG cần thêm.
 > Chưa xác thực domain Resend? Tạm để `MAIL_FROM` = `ZiZi Chinese <onboarding@resend.dev>`
@@ -117,12 +117,12 @@ where key = 'bank_info';
 ## PHẦN 4 · Test đầu-cuối thật
 
 1. Tạm tạo 1 khoá giá rẻ để test (vd 2.000đ) trong trang Quản trị, hoặc dùng khoá sẵn có.
-2. Vào `tramtiengtrung.vn` → chọn khoá → điền **email thật của bạn** → **Tạo đơn**.
+2. Vào `tramtiengtrung.com` → chọn khoá → điền **email thật của bạn** → **Tạo đơn**.
 3. Màn hình hiện **QR + số TK + nội dung (mã ZIZI…)**. Mở app ngân hàng **quét QR**,
    chuyển đúng số tiền (nội dung giữ nguyên mã).
 4. Chờ 5–30 giây → trang tự hiện **"Đã nhận thanh toán"**.
 5. Mở hộp thư (cả **Spam/Quảng cáo**) → có email **mật khẩu đăng nhập** → đăng nhập ở
-   `tramtiengtrung.vn/#dang-nhap` → thấy khoá trong **Khu vực học**.
+   `tramtiengtrung.com/#dang-nhap` → thấy khoá trong **Khu vực học**.
 6. Kiểm tra trong Supabase → **Table Editor**:
    - `orders`: đơn vừa rồi `status = paid`.
    - `enrollments`: có 1 dòng mới (quyền học).
@@ -145,6 +145,6 @@ supabase functions deploy create-order  --no-verify-jwt
 supabase functions deploy order-status  --no-verify-jwt
 supabase functions deploy sepay-webhook --no-verify-jwt
 supabase secrets set SUPABASE_SERVICE_ROLE_KEY="..." SEPAY_WEBHOOK_API_KEY="..." \
-  RESEND_API_KEY="re_..." MAIL_FROM="ZiZi Chinese <no-reply@tramtiengtrung.vn>" \
-  SITE_URL="https://tramtiengtrung.vn"
+  RESEND_API_KEY="re_..." MAIL_FROM="ZiZi Chinese <no-reply@tramtiengtrung.com>" \
+  SITE_URL="https://tramtiengtrung.com"
 ```

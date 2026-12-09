@@ -1,4 +1,4 @@
-# TRẠM tiếng Trung · tramtiengtrung.vn (bản nhân từ ZiZi Chinese) 🐛
+# TRẠM tiếng Trung · tramtiengtrung.com (bản nhân từ ZiZi Chinese) 🐛
 
 > Bản sao của zizichinese.com, giữ thương hiệu ZiZi, đổi sang tông **đỏ Trung Hoa**, chạy trên **Supabase riêng**. Xem `docs/setup-tramtiengtrung.md` để đưa lên mạng.
 

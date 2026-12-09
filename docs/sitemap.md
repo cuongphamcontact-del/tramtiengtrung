@@ -7,7 +7,7 @@
 ## 1. Sơ đồ site (khách nhìn thấy gì)
 
 ```
-tramtiengtrung.vn
+tramtiengtrung.com
 │
 ├── / ................................ TRANG CHỦ
 │   ├── Hero (bé sâu ZiZi + tiêu đề)
@@ -133,4 +133,4 @@ File này đóng vai trò **bản thiết kế hoàn chỉnh** — đưa cho l�
 /quan-tri                  Admin (nên đặt subdomain riêng)
 ```
 
-> Khuyến nghị: đặt admin ở **subdomain riêng** (ví dụ `admin.tramtiengtrung.vn`) với đăng nhập phía máy chủ, thay vì nằm chung file với web công khai.
+> Khuyến nghị: đặt admin ở **subdomain riêng** (ví dụ `admin.tramtiengtrung.com`) với đăng nhập phía máy chủ, thay vì nằm chung file với web công khai.

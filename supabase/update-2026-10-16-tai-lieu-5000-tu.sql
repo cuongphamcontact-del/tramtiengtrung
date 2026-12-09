@@ -24,7 +24,7 @@ where slug = 'tai-lieu-5000-tu';
 -- 2) Bản học trên web (sản phẩm mới, cùng ảnh bìa)
 insert into products (slug,type,name,char_icon,level_label,description,price,original_price,status,preorder_enabled,featured,sort_order,lessons_count,res_count,students_count,has_soft,has_hard,hard_price,ship_fee,live_info,cover_url)
 select 'hoc-5000-tu-online','doc','5000 từ vựng HSK – Học trên web','词','Học online · 5000 từ HSK1–6',
-       'Học 5000 từ HSK1–6 ngay trên tramtiengtrung.vn: thẻ nhớ, luyện gõ chữ Hán, nghe phát âm, lịch ôn tự động. Tiến độ lưu theo tài khoản, đổi máy vẫn còn.',
+       'Học 5000 từ HSK1–6 ngay trên tramtiengtrung.com: thẻ nhớ, luyện gõ chữ Hán, nghe phát âm, lịch ôn tự động. Tiến độ lưu theo tài khoản, đổi máy vẫn còn.',
        99000,199000,'sale',false,false,71,0,0,0,true,false,null,null,null,
        (select cover_url from products where slug='tai-lieu-5000-tu')
 on conflict (slug) do update set

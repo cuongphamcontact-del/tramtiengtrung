@@ -26,7 +26,7 @@ const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const ANON = Deno.env.get("SUPABASE_ANON_KEY") || "";
 const RESEND_KEY = Deno.env.get("RESEND_API_KEY") || "";
 const MAIL_FROM = Deno.env.get("MAIL_FROM") || "TRẠM tiếng Trung <onboarding@resend.dev>";
-const SITE_URL = Deno.env.get("SITE_URL") || "https://tramtiengtrung.vn";
+const SITE_URL = Deno.env.get("SITE_URL") || "https://tramtiengtrung.com";
 
 function inviteEmail(name: string, roleLabel: string, items: string[], link: string) {
   const list = items.length

@@ -7,7 +7,7 @@
 <meta name="description" content="Tiếng Trung cho công nhân, tổ trưởng, QC, kho, kỹ thuật ở khu công nghiệp: 13 bài, nghe phát âm, hội thoại, thẻ nhớ, quiz.">
 <meta property="og:title" content="Tiếng Trung Khu Công Nghiệp · TRẠM tiếng Trung">
 <meta property="og:description" content="Học tiếng Trung theo đúng việc ở xưởng: xin nghỉ, hỏi tăng ca, báo máy hỏng, báo sản lượng, kiểm hàng.">
-<meta property="og:image" content="https://tramtiengtrung.vn/assets/cover-tieng-trung-kcn.jpg">
+<meta property="og:image" content="https://tramtiengtrung.com/assets/cover-tieng-trung-kcn.jpg">
 <meta name="theme-color" content="#CD2132">
 <link rel="icon" href="/assets/favicon.ico?v=3" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=3">
@@ -20,7 +20,7 @@
 <style>
 /* Layout: one phone-first column; home = grid of 9 "trạm" (stations), lesson = sticky bar + tab strip + practice panel */
 :root{
-  /* TRẠM brand: jade + cinnabar + gold on mint paper (from tramtiengtrung.vn) */
+  /* TRẠM brand: jade + cinnabar + gold on mint paper (from tramtiengtrung.com) */
   --bg:#FFF8F2; --surface:#FFFFFF; --sunk:#FBEEE4; --ink:#211813; --muted:#71645C; --line:#EADBD1;
   --accent:#B60C1D; --jade:#CD2132; --jade-hi:#DA3242; --accent-soft:#F6D9DC; --on-accent:#FFFFFF;
   --coral:#F08140; --coral-soft:#FDEBE1; --gold:#F2B42E; --gold-soft:#FDF0CF;
@@ -473,7 +473,7 @@ function renderHome(){
     ? `<section class="wrap part"><div class="phead"><span class="pno">LỘ TRÌNH</span><h3>${esc(role[0])}</h3><p class="muted">${role[1].length} bài, học theo thứ tự từ trên xuống.</p></div><div class="lgrid">${role[1].map((n,i)=>card(LESSONS[n-1],'BƯỚC '+(i+1)+' · BÀI '+n)).join('')}</div></section>`
     : `<nav class="wrap partnav" aria-label="Các phần">${PARTS.map(([name,,ns],pi)=>`<a href="#p${pi+1}"><b>${pi+1}</b>${esc(name)}</a>`).join('')}</nav>`
       + PARTS.map(([name,desc,ns],pi)=>`<section class="wrap part" id="p${pi+1}"><div class="phead"><span class="pno">PHẦN ${pi+1} · ${ns.length} BÀI</span><h3>${esc(name)}</h3><p class="muted">${esc(desc)}</p></div><div class="lgrid">${ns.map(n=>card(LESSONS[n-1])).join('')}</div></section>`).join('')}
-  <footer><div class="wrap">© TRẠM tiếng Trung · tramtiengtrung.vn. Âm thanh dùng giọng đọc tiếng Trung có sẵn trên máy của bạn.</div></footer></div>`;
+  <footer><div class="wrap">© TRẠM tiếng Trung · tramtiengtrung.com. Âm thanh dùng giọng đọc tiếng Trung có sẵn trên máy của bạn.</div></footer></div>`;
   document.querySelectorAll('.lc').forEach(b => b.onclick = () => { location.hash = 'tram'+b.dataset.n; });
   document.querySelectorAll('.partnav a').forEach(a => a.onclick = e => { e.preventDefault(); const el = document.querySelector(a.getAttribute('href')); el && el.scrollIntoView({behavior:'smooth', block:'start'}); });
   $('#goNext').onclick = () => { location.hash = 'tram'+next.n; };

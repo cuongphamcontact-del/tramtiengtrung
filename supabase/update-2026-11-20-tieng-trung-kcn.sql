@@ -1,7 +1,7 @@
 -- =====================================================================
 -- Sản phẩm "Tiếng Trung Khu Công Nghiệp" (học trên web) — danh mục Tài liệu tự học
 --   slug: tieng-trung-khu-cong-nghiep · 179.000đ (gạch 300.000đ)
---   Trang học: https://tramtiengtrung.vn/tieng-trung-khu-cong-nghiep/
+--   Trang học: https://tramtiengtrung.com/tieng-trung-khu-cong-nghiep/
 -- Chạy trong Supabase → SQL Editor. Chạy lại nhiều lần vẫn an toàn.
 -- NỘI DUNG BÀI HỌC KHÔNG nằm trong repo công khai: nạp bằng file
 -- seed-tieng-trung-kcn.sql (gửi riêng cho chủ shop) SAU KHI chạy file này.
@@ -12,7 +12,7 @@ insert into products (slug,type,name,char_icon,level_label,subtitle,description,
 values ('tieng-trung-khu-cong-nghiep','doc','Tiếng Trung Khu Công Nghiệp','厂','Khoá học online · 13 bài công xưởng',
  'Tiếng Trung cho công nhân, tổ trưởng, QC, kho, kỹ thuật ở khu công nghiệp',
  'Học tiếng Trung đúng việc ở xưởng: xin nghỉ, hỏi tăng ca, báo máy hỏng, báo sản lượng, kiểm hàng QC, nhập xuất kho và đóng gói. 13 bài cho công nhân, tổ trưởng, QC, kho và kỹ thuật ở khu công nghiệp, có hội thoại nhập vai và lộ trình theo vị trí. Bấm loa là nghe, không cần biết chữ trước. Học ngay trên điện thoại sau khi thanh toán.',
- 179000,300000,'sale',false,false,72,13,0,0,true,false,null,null,'https://tramtiengtrung.vn/assets/cover-tieng-trung-kcn.jpg',
+ 179000,300000,'sale',false,false,72,13,0,0,true,false,null,null,'https://tramtiengtrung.com/assets/cover-tieng-trung-kcn.jpg',
  array['khu công nghiệp','công xưởng','học online'])
 on conflict (slug) do update set
   name=excluded.name, level_label=excluded.level_label, subtitle=excluded.subtitle, description=excluded.description,

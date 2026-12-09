@@ -16,7 +16,7 @@
 //  Deploy:  supabase functions deploy sepay-webhook --no-verify-jwt
 //  Secrets cần set (xem docs/setup-sepay.md):
 //    SUPABASE_SERVICE_ROLE_KEY, SEPAY_WEBHOOK_API_KEY, RESEND_API_KEY,
-//    MAIL_FROM (vd 'TRẠM tiếng Trung <no-reply@tramtiengtrung.vn>'), SITE_URL
+//    MAIL_FROM (vd 'TRẠM tiếng Trung <no-reply@tramtiengtrung.com>'), SITE_URL
 // ============================================================================
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
@@ -25,7 +25,7 @@ const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const WEBHOOK_KEY = Deno.env.get("SEPAY_WEBHOOK_API_KEY") || "";
 const RESEND_KEY = Deno.env.get("RESEND_API_KEY") || "";
 const MAIL_FROM = Deno.env.get("MAIL_FROM") || "TRẠM tiếng Trung <onboarding@resend.dev>";
-const SITE_URL = Deno.env.get("SITE_URL") || "https://tramtiengtrung.vn";
+const SITE_URL = Deno.env.get("SITE_URL") || "https://tramtiengtrung.com";
 
 function genPassword() {
   // Mật khẩu dễ gõ nhưng đủ mạnh: 3 chữ + 4 số, vd "ziziK7m3x9"
@@ -104,7 +104,7 @@ async function sendCapiPurchase(order: any, log: (m: string) => void) {
       event_time: Math.floor(Date.now() / 1000),
       event_id: order.code,                         // chống trùng với pixel trình duyệt
       action_source: "website",
-      event_source_url: order.event_source_url || (Deno.env.get("SITE_URL") || "https://tramtiengtrung.vn"),
+      event_source_url: order.event_source_url || (Deno.env.get("SITE_URL") || "https://tramtiengtrung.com"),
       user_data: ud,
       custom_data: { currency: "VND", value: Number(order.amount || 0), content_type: "product" },
     };

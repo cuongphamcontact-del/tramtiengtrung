@@ -1,7 +1,7 @@
 // ============================================================================
 //  create-order  —  Tạo đơn hàng THẬT + sinh mã VietQR động
 // ----------------------------------------------------------------------------
-//  Luồng: khách bấm "Tạo đơn & lấy mã thanh toán" trên tramtiengtrung.vn
+//  Luồng: khách bấm "Tạo đơn & lấy mã thanh toán" trên tramtiengtrung.com
 //    → gọi hàm này → hàm tự đọc GIÁ THẬT của sản phẩm (không tin giá từ trình
 //      duyệt), tạo đơn 'pending', trả về mã đơn + ảnh VietQR để khách quét.
 //  Bảo mật: chạy bằng SERVICE_ROLE phía máy chủ (không lộ ra trình duyệt).
