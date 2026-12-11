@@ -23,7 +23,7 @@ h1{position:absolute;left:64px;top:200px;width:720px;font-size:var(--hs,104px);f
 p{position:absolute;left:64px;top:var(--pt,300px);width:560px;font-size:31px;line-height:1.45;font-weight:500;color:rgba(255,255,255,.7)}
 .ch{position:absolute;left:64px;bottom:64px;display:flex;gap:14px}
 .ch span{font-size:27px;font-weight:800;color:#F5DDAE;padding:10px 20px;border-radius:14px;background:rgba(232,192,125,.10);border:2px solid rgba(232,192,125,.38)}
-.m{position:absolute;right:-6px;bottom:-14px;width:520px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.65))}
+.m{position:absolute;right:40px;bottom:70px;width:400px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.65))}
 .line{position:absolute;left:64px;top:var(--lt,280px);width:90px;height:5px;border-radius:5px;background:linear-gradient(90deg,#E3263A,transparent)}
 </style></head><body><div class="c" id="c"></div>
 <script>
@@ -42,7 +42,7 @@ function render(d){
  c.innerHTML=`<div class="stars"></div><div class="wm ${hz?'hz':''}">${wm}</div><div class="glow"></div><div class="ring"></div><div class="ring b"></div>
  <div class="tag">${tag}</div><div class="ic a">${i1}</div><div class="ic b">${i2}</div>
  <h1>${title}</h1><div class="line"></div><p>${sub}</p><div class="ch">${chips.map(x=>`<span>${x}</span>`).join('')}</div>
- <img class="m" src="zizi-mascot.png">`;
+ <img class="m" src="tram-logo.png">`;
  const hb=c.querySelector('h1').getBoundingClientRect().bottom;
  c.querySelector('.line').style.top=(hb+22)+'px'; c.querySelector('p').style.top=(hb+48)+'px';
 }
