@@ -384,3 +384,13 @@ body.in-learn .topbar,body.in-vocab .topbar,body.in-admin .topbar,body.in-auth .
 .nav-links a{white-space:nowrap}
 @media(max-width:1180px){.nav-links{display:none!important}.burger{display:flex!important}}
 .nav-login,.nav-cta,header .btn{white-space:nowrap}
+
+/* ===== Ô nhập liệu: chữ sáng trên nền tối (toàn web + admin) ===== */
+:root{color-scheme:dark}
+input,select,textarea{color:#F3F4F8!important;caret-color:#F3F4F8}
+input::placeholder,textarea::placeholder{color:rgba(255,255,255,.45)!important}
+select option,select optgroup{background:#10131D;color:#F3F4F8}
+.minitag{background:#C8102E!important;color:#fff!important}
+.vz-lv .pc{color:#C9CCD6!important;opacity:1!important}
+.pmodal,.modal-bg,.cart-ov{background:rgba(3,4,8,.72)!important;backdrop-filter:blur(4px)}
+.player.has-video{background:#000!important}
