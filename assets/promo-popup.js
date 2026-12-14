@@ -12,10 +12,11 @@
     slugs: ['combo', 'hsk1', 'tai-lieu-5000-tu'],
     hot: 'combo',
     cta: 'Xem chi tiết',
-    delay: 10,          // giây
-    scroll: 40,         // % cuộn trang
+    delay: 5,           // giây
+    scroll: 0,          // % cuộn trang (0 = tắt)
     exit_intent: true,  // máy tính: rê chuột ra khỏi trang
-    every_hours: 24     // mỗi khách thấy lại sau bao nhiêu giờ
+    every_hours: 0,     // 0 = mỗi lần vào web
+    guests_only: true   // chỉ hiện cho khách chưa đăng nhập / chưa có tài khoản
   };
   var cfg = Object.assign({}, DEF), prods = {}, allProds = [];
 
@@ -129,7 +130,7 @@
       if (e.target === ov || e.target.closest('.pp-x') || e.target.closest('.pp-later')) close();
     });
     document.addEventListener('keydown', onKey);
-    if (!isPreview) try { localStorage.setItem(LS, String(Date.now())); } catch (e) {}
+    if (!isPreview) try { localStorage.setItem(LS, String(Date.now())); sessionStorage.setItem(LS, '1'); } catch (e) {}
   }
   window.TramPopup = { show: function (c) { show(c || cfg, true); } };
 
@@ -140,18 +141,27 @@
     if (document.querySelector('.pmodal[style*="flex"],.pmodal.show,.cart-ov.show')) return true;
     return false;
   }
+  function loggedOrHasAccount() {
+    try {
+      var has = false;
+      for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^sb-.*-auth-token$/.test(k) && localStorage.getItem(k)) has = true; }
+      if (has) localStorage.setItem('tram_has_acc', '1');
+      return has || localStorage.getItem('tram_has_acc') === '1';
+    } catch (e) { return false; }
+  }
   function seenRecently() {
+    if (!cfg.every_hours) { try { return sessionStorage.getItem(LS) === '1'; } catch (e) { return false; } }
     try { var t = +localStorage.getItem(LS) || 0; return Date.now() - t < (cfg.every_hours || 24) * 3600e3; } catch (e) { return false; }
   }
   function arm() {
-    if (!cfg.enabled || seenRecently() || /[?&]nopopup/.test(location.search)) return;
+    if (!cfg.enabled || (cfg.guests_only !== false && loggedOrHasAccount()) || seenRecently() || /[?&]nopopup/.test(location.search)) return;
     var done = false;
     function fire() {
       if (done) return;
       if (blocked()) { setTimeout(fire, 4000); return; }
       done = true; cleanup(); show(cfg, false);
     }
-    var t = setTimeout(fire, (cfg.delay || 10) * 1000);
+    var t = setTimeout(fire, (cfg.delay == null ? 5 : cfg.delay) * 1000);
     function onScroll() {
       var h = document.documentElement; var p = (h.scrollTop) / Math.max(1, h.scrollHeight - h.clientHeight) * 100;
       if (cfg.scroll && p >= cfg.scroll) fire();
@@ -187,8 +197,8 @@
       '<label>Dòng mô tả<input id="pp_subtitle" type="text"></label>' +
       '<div class="pp-adm-grid"><label>Sản phẩm 1<select id="pp_s0"></select></label><label>Sản phẩm 2<select id="pp_s1"></select></label><label>Sản phẩm 3<select id="pp_s2"></select></label><label>Gắn nhãn "Bán chạy nhất"<select id="pp_hot"></select></label></div>' +
       '<div class="mrow"><label>Hiện sau (giây)<input id="pp_delay" type="number" min="0" max="120"></label><label>Hoặc khi cuộn tới (% trang)<input id="pp_scroll" type="number" min="0" max="100"></label></div>' +
-      '<div class="mrow"><label>Mỗi khách thấy lại sau<select id="pp_every"><option value="6">6 giờ</option><option value="12">12 giờ</option><option value="24">1 ngày</option><option value="72">3 ngày</option><option value="168">7 ngày</option></select></label>' +
-      '<label>Khi khách định rời trang (máy tính)<select id="pp_exit"><option value="1">Hiện popup</option><option value="0">Không</option></select></label></div>' +
+      '<div class="mrow"><label>Mỗi khách thấy lại sau<select id="pp_every"><option value="0">Mỗi lần vào web</option><option value="6">6 giờ</option><option value="12">12 giờ</option><option value="24">1 ngày</option><option value="72">3 ngày</option><option value="168">7 ngày</option></select></label>' +
+      '<label>Ai thấy popup<select id="pp_guest"><option value="1">Chỉ khách chưa đăng nhập / chưa có tài khoản</option><option value="0">Tất cả mọi người</option></select></label></div><div class="mrow"><label>Khi khách định rời trang (máy tính)<select id="pp_exit"><option value="1">Hiện popup</option><option value="0">Không</option></select></label></div>' +
       '<div class="pp-prev"><button class="btn btn-ghost" id="pp_preview" type="button">Xem thử</button><button class="btn btn-jade" id="pp_save" type="button">Lưu popup</button><span class="pp-msg" id="pp_msg"></span></div>' +
       '</div></div>';
     body.appendChild(sec);
@@ -216,7 +226,7 @@
       for (var i = 0; i < 3; i++) opts($('pp_s' + i), (cfg.slugs || [])[i], true);
       opts($('pp_hot'), cfg.hot, true);
       $('pp_delay').value = cfg.delay; $('pp_scroll').value = cfg.scroll;
-      $('pp_every').value = String(cfg.every_hours); $('pp_exit').value = cfg.exit_intent ? '1' : '0';
+      $('pp_every').value = String(cfg.every_hours || 0); $('pp_guest').value = cfg.guests_only === false ? '0' : '1'; $('pp_exit').value = cfg.exit_intent ? '1' : '0';
     });
   }
   function read() {
@@ -227,7 +237,7 @@
       slugs: [0, 1, 2].map(function (i) { return $('pp_s' + i).value; }).filter(Boolean),
       hot: $('pp_hot').value,
       delay: Math.max(0, +$('pp_delay').value || 0), scroll: Math.min(100, Math.max(0, +$('pp_scroll').value || 0)),
-      every_hours: +$('pp_every').value || 24, exit_intent: $('pp_exit').value === '1'
+      every_hours: +$('pp_every').value || 0, guests_only: $('pp_guest').value === '1', exit_intent: $('pp_exit').value === '1'
     };
   }
   function save() {
