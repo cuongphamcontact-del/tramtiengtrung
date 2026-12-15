@@ -1,0 +1,33 @@
+/* Khu học: khung Bài tập luôn hiện dưới thanh tiến độ.
+   Buổi có bài tập → khung trắc nghiệm gốc. Buổi chưa có → gợi ý buổi gần nhất có bài tập. */
+(function () {
+  function run() {
+    var q = document.getElementById('lessonQuiz'), v = document.getElementById('view-learn');
+    if (!q || !v) return;
+    var ph = document.getElementById('quizHint');
+    if (!ph) { ph = document.createElement('div'); ph.id = 'quizHint'; ph.className = 'lesson-quiz'; q.parentNode.insertBefore(ph, q.nextSibling); }
+    var hasQuiz = q.style.display !== 'none' && q.innerHTML.trim() !== '';
+    var side = v.querySelector('.learn-side');
+    if (hasQuiz || !side || !document.getElementById('learnProgText') || v.offsetParent === null) { ph.style.display = 'none'; return; }
+    var all = [].slice.call(side.querySelectorAll('.lesson'));
+    var items = all.filter(function (e) { return /Bài tập/.test(e.innerText); });
+    var ci = all.indexOf(side.querySelector('.lesson.active'));
+    var next = items.filter(function (e) { return all.indexOf(e) > ci; })[0] || items[0];
+    if (!next) { ph.style.display = 'none'; return; }
+    var name = ((next.innerText.match(/Buổi \d+[^\n]*/) || ['buổi có bài tập'])[0]).replace(/\s*Bài tập\s*$/, '');
+    ph.style.display = '';
+    ph.innerHTML = '<div class="quiz-intro"><div class="quiz-intro-h"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> Bài tập trắc nghiệm</div>' +
+      '<p>Buổi này chưa có bài tập. Bài tập gần nhất: <b style="color:#E8BE6E">' + name.replace(/</g, '&lt;') + '</b></p>' +
+      '<button class="btn btn-jade" type="button" id="quizHintGo">Mở bài tập →</button></div>';
+    document.getElementById('quizHintGo').onclick = function () { next.click(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  }
+  var t;
+  function sched() { clearTimeout(t); t = setTimeout(run, 150); }
+  function start() {
+    var v = document.getElementById('view-learn'); if (!v) return;
+    new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) if (ms[i].target.id !== 'quizHint' && !(ms[i].target.closest && ms[i].target.closest('#quizHint'))) { sched(); return; } })
+      .observe(v, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
+    sched();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
