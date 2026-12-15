@@ -7,7 +7,7 @@
 window.SITE_CONFIG = {
   SUPABASE_URL: 'https://lmobkmarcmfkjmmriwtm.supabase.co',   // Supabase riêng của TRẠM
   SUPABASE_KEY: 'sb_publishable_b6JnYxbRVgc2b574EQ6xAQ_MjkwcnU0',
-  FB_PIXEL_ID: '',
+  FB_PIXEL_ID: '2753550385019514',
   // Sản phẩm của ZiZi không bán trên TRẠM (ẩn khỏi trang bán hàng)
   HIDE_SLUGS: ['hsk1-truc-tiep','hsk2-truc-tiep','hsk3','hsk4','hsk5','hsk6']   // Pixel Facebook riêng cho TRẠM (để trống nếu chưa có; cũng sửa được trong trang quản trị → Tracking)
 };
