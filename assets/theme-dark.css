@@ -394,3 +394,11 @@ select option,select optgroup{background:#10131D;color:#F3F4F8}
 .vz-lv .pc{color:#C9CCD6!important;opacity:1!important}
 .pmodal,.modal-bg,.cart-ov{background:rgba(3,4,8,.72)!important;backdrop-filter:blur(4px)}
 .player.has-video{background:#000!important}
+
+/* Thanh mua hàng dưới đáy (mobile) + nhãn lợi ích trang chi tiết */
+.mcta{background:rgba(12,14,21,.96)!important;border-top:1px solid rgba(232,190,110,.25)!important;box-shadow:0 -10px 30px rgba(0,0,0,.55)!important}
+.mcta small{color:#AEB2BF!important}
+.mcta b{color:#E8BE6E!important}
+.mcta .cart-btn,.mcta button:not(.btn),.mcta a:not(.btn){background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.18)!important;color:#fff!important}
+.mcta svg{stroke:#fff}
+.badge-row .badge{background:rgba(255,255,255,.06)!important;color:#E9EAF0!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:8px!important}
