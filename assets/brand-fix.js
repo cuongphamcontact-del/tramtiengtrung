@@ -6,17 +6,21 @@
     [/ZiZi Tiếng Trung/g, 'TRẠM tiếng Trung'],
     [/[Bb]é sâu ZiZi/g, 'TRẠM'],
     [/\bZiZi\b/g, 'TRẠM'],
-    [/\bZIZI10\b/g, 'TRAM10']
+    [/\bZIZI10\b/g, 'TRAM10'],
+    [/info\.zizichinese@gmail\.com/gi, 'info@tramtiengtrung.com'],
+    [/(https?:\/\/)?(www\.)?zizichinese\.com/gi, function (m, a) { return (a || '') + 'tramtiengtrung.com'; }],
+    [/[Tt]iếng [Tt]rung ZIZI|ZIZI CHINESE/gi, 'TRẠM tiếng Trung'],
+    [/\bZizi\b/g, 'TRẠM']
   ];
   function fix(str) { for (var i = 0; i < RULES.length; i++) str = str.replace(RULES[i][0], RULES[i][1]); return str; }
-  var TEST = /ZiZi|ZIZI CHINESE|ZIZI10/;
+  var TEST = /zizi/i;
   function walk(root) {
     if (!root) return;
     if (root.nodeType === 3) { if (TEST.test(root.nodeValue)) root.nodeValue = fix(root.nodeValue); return; }
     if (root.nodeType !== 1) return;
     var tag = root.tagName;
     if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA') return;
-    ['placeholder', 'title', 'alt', 'aria-label'].forEach(function (a) {
+    ['placeholder', 'title', 'alt', 'aria-label', 'href'].forEach(function (a) {
       var v = root.getAttribute && root.getAttribute(a);
       if (v && TEST.test(v)) root.setAttribute(a, fix(v));
     });
