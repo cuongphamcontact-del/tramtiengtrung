@@ -402,3 +402,9 @@ select option,select optgroup{background:#10131D;color:#F3F4F8}
 .mcta .cart-btn,.mcta button:not(.btn),.mcta a:not(.btn){background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.18)!important;color:#fff!important}
 .mcta svg{stroke:#fff}
 .badge-row .badge{background:rgba(255,255,255,.06)!important;color:#E9EAF0!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:8px!important}
+
+/* Thông báo (toast) nổi bật hơn: hiện giữa trên màn hình */
+.toast{top:24px!important;bottom:auto!important;transform:translateX(-50%) translateY(-20px)!important;font-size:1rem!important;padding:15px 24px!important;border:1px solid rgba(232,190,110,.45)!important;box-shadow:0 14px 40px rgba(0,0,0,.6)!important;z-index:10000!important}
+.toast.show{transform:translateX(-50%) translateY(0)!important}
+.toast.success{background:#14532D!important;border-color:#22C55E!important;color:#fff!important}
+.toast.error,.toast.err{background:#7F1D1D!important;border-color:#F87171!important}
