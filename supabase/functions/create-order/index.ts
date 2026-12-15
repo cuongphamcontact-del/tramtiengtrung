@@ -24,6 +24,43 @@ function json(body: unknown, status = 200, extra: Record<string, string> = {}) {
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 
+
+const RESEND_KEY = Deno.env.get("RESEND_API_KEY") || "";
+const MAIL_FROM = Deno.env.get("MAIL_FROM") || "TRẠM tiếng Trung <no-reply@tramtiengtrung.com>";
+const SITE_URL = Deno.env.get("SITE_URL") || "https://tramtiengtrung.com";
+function genPassword() {
+  const a = "abcdefghijkmnpqrstuvwxyz", A = "ABCDEFGHJKLMNPQRSTUVWXYZ", d = "23456789";
+  const pick = (s: string) => s[Math.floor(Math.random() * s.length)];
+  return "Tr" + pick(A) + pick(a) + pick(a) + pick(d) + pick(d) + pick(a) + pick(d) + pick(d);
+}
+async function sendMail(to: string, subject: string, html: string) {
+  if (!RESEND_KEY) return;
+  try {
+    await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { "Authorization": `Bearer ${RESEND_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: MAIL_FROM, to, subject, html }),
+    });
+  } catch (_) { /* bỏ qua */ }
+}
+function giftEmail(name: string, email: string, course: string, pass: string | null) {
+  const login = pass
+    ? `<p>Tài khoản học của bạn đã được <b>tạo tự động</b>:</p>
+      <table style="background:#FFF7F2;border-radius:10px;padding:14px;width:100%;margin:12px 0">
+        <tr><td style="padding:6px 10px;color:#6b7080">Email</td><td style="padding:6px 10px"><b>${email}</b></td></tr>
+        <tr><td style="padding:6px 10px;color:#6b7080">Mật khẩu</td><td style="padding:6px 10px"><b>${pass}</b></td></tr>
+      </table>`
+    : `<p>Khoá học đã được thêm vào tài khoản <b>${email}</b> của bạn. Đăng nhập như bình thường để vào học.</p>`;
+  return `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#1f2430">
+    <div style="background:#C8102E;color:#fff;padding:22px;border-radius:14px 14px 0 0"><h2 style="margin:0">TRẠM tiếng Trung</h2></div>
+    <div style="border:1px solid #f0dcd3;border-top:none;padding:24px;border-radius:0 0 14px 14px">
+      <p>Chào ${name || "bạn"}, chúc mừng bạn đã nhận <b>${course}</b> miễn phí từ TRẠM tiếng Trung! 🎁</p>
+      ${login}
+      <p style="text-align:center;margin:22px 0"><a href="${SITE_URL}/#dang-nhap" style="background:#C8102E;color:#fff;text-decoration:none;padding:12px 26px;border-radius:999px;font-weight:700">Đăng nhập & vào học →</a></p>
+      <p style="font-size:13px;color:#6b7080">Cần hỗ trợ, trả lời email này nhé.</p>
+    </div></div>`;
+}
+
 function code6() {
   return "TRAM" + Math.random().toString(36).slice(2, 8).toUpperCase();
 }
@@ -103,6 +140,17 @@ Deno.serve(async (req) => {
       else if (dc.max_uses != null && dc.used_count >= dc.max_uses) { /* hết lượt */ }
       else if ((dc.min_amount || 0) > baseAmount) { /* chưa đạt đơn tối thiểu */ }
       else {
+        // Mã chỉ áp dụng cho sản phẩm được chỉ định (admin chọn ở mục "Mã tặng khoá")
+        const pids = Array.isArray(dc.product_ids) ? dc.product_ids.filter(Boolean) : [];
+        if (pids.length && !itemsOut.every((i) => pids.includes(i.product_id))) {
+          return json({ error: "coupon_not_applicable", message: `Mã ${couponCode} chỉ áp dụng cho khoá được chỉ định.` }, 400);
+        }
+        // Mỗi email chỉ dùng mã 1 lần
+        if (dc.one_per_email) {
+          const { count } = await sb.from("orders").select("id", { count: "exact", head: true })
+            .eq("coupon_code", couponCode).eq("customer_email", mail).eq("status", "paid");
+          if (count) return json({ error: "coupon_used", message: `Email này đã nhận ưu đãi ${couponCode} rồi.` }, 400);
+        }
         discount = dc.kind === "amount" ? (dc.value || 0) : Math.round(baseAmount * (dc.value || 0) / 100);
         if (discount > baseAmount) discount = baseAmount;
         amount = Math.max(0, baseAmount - discount);
@@ -115,6 +163,49 @@ Deno.serve(async (req) => {
     const net_amount = amount;                     // sau khi trừ giảm giá
     const vat = Math.round(net_amount * VAT_RATE);
     amount = net_amount + vat;                      // số tiền khách thực trả (đã gồm VAT) → dùng cho QR & đơn
+
+    // 2d) ĐƠN 0Đ (mã giảm 100%): bỏ qua thanh toán → tạo tài khoản + mở khoá ngay
+    if (amount <= 0 && appliedCoupon) {
+      let userId: string | null = null, newPass: string | null = genPassword();
+      const { data: created } = await sb.auth.admin.createUser({
+        email: mail, password: newPass, email_confirm: true, user_metadata: { full_name: name || "" },
+      });
+      if (created?.user) userId = created.user.id;
+      else {
+        newPass = null;
+        const { data: prof } = await sb.from("profiles").select("id").eq("email", mail).maybeSingle();
+        userId = prof?.id || null;
+      }
+      let order: any = null;
+      for (let i = 0; i < 5 && !order; i++) {
+        const { data, error } = await sb.from("orders").insert({
+          code: code6(), product_id: itemsOut[0].product_id, customer_name: name || null, customer_email: mail,
+          customer_phone: phone || null, variant: itemsOut[0].variant, amount: 0, ship_fee: 0, items: itemsOut,
+          status: "paid", paid_at: new Date().toISOString(), user_id: userId, source: "auto",
+          channel, coupon_code: couponCode, fbp, fbc, client_ua, client_ip, event_source_url, zalo_name,
+        }).select("id,code").single();
+        if (!error) order = data;
+        else if (!String(error.message || "").includes("duplicate")) return json({ error: "insert_failed", message: error.message }, 500);
+      }
+      if (!order) return json({ error: "code_clash" }, 500);
+      if (userId) {
+        for (const it of itemsOut) {
+          if (!it.product_id || it.variant === "hard") continue;
+          await sb.from("enrollments").upsert(
+            { user_id: userId, product_id: it.product_id, order_id: order.id, granted_by: "purchase" },
+            { onConflict: "user_id,product_id", ignoreDuplicates: true },
+          );
+        }
+      }
+      await sb.from("discounts").update({ used_count: (appliedCoupon.used_count || 0) + 1 }).eq("id", appliedCoupon.id);
+      const course = itemsOut.length > 1 ? (itemsOut[0].name + ` +${itemsOut.length - 1} khoá`) : itemsOut[0].name;
+      await sendMail(mail, `🎁 Bạn đã nhận "${course}" miễn phí`, giftEmail(name, mail, course, newPass));
+      return json({
+        ok: true, free: true, code: order.code, amount: 0, email: mail, new_account: !!newPass,
+        product: { name: course, type: itemsOut[0].type },
+        coupon: { code: appliedCoupon.code, kind: appliedCoupon.kind, value: appliedCoupon.value },
+      });
+    }
 
     // 3) Thông tin ngân hàng (admin điền ở Cài đặt → settings.bank_info)
     const { data: bankRow } = await sb.from("settings").select("value").eq("key", "bank_info").maybeSingle();
@@ -142,7 +233,7 @@ Deno.serve(async (req) => {
         source: "auto",
         channel,
         fbp, fbc, client_ua, client_ip, event_source_url,
-        zalo_name, want_invoice, invoice_info,
+        zalo_name, want_invoice, invoice_info, coupon_code: appliedCoupon ? couponCode : null,
       }).select("id,code,amount").single();
       if (!error) order = data;
       else if (!String(error.message || "").includes("duplicate")) {

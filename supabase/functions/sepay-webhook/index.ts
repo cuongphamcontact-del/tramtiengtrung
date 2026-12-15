@@ -28,12 +28,12 @@ const MAIL_FROM = Deno.env.get("MAIL_FROM") || "TRẠM tiếng Trung <onboarding
 const SITE_URL = Deno.env.get("SITE_URL") || "https://tramtiengtrung.com";
 
 function genPassword() {
-  // Mật khẩu dễ gõ nhưng đủ mạnh: 3 chữ + 4 số, vd "ziziK7m3x9"
+  // Mật khẩu dễ gõ nhưng đủ mạnh: 3 chữ + 4 số, vd "TrK7m3x9"
   const a = "abcdefghijkmnpqrstuvwxyz";
   const A = "ABCDEFGHJKLMNPQRSTUVWXYZ";
   const d = "23456789";
   const pick = (s: string) => s[Math.floor(Math.random() * s.length)];
-  return "Zi" + pick(A) + pick(a) + pick(a) + pick(d) + pick(d) + pick(a) + pick(d) + pick(d);
+  return "Tr" + pick(A) + pick(a) + pick(a) + pick(d) + pick(d) + pick(a) + pick(d) + pick(d);
 }
 
 async function sendMail(to: string, subject: string, html: string, log: (n: string) => void) {
