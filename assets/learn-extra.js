@@ -23,7 +23,14 @@
   }
   var t;
   function sched() { clearTimeout(t); t = setTimeout(run, 150); }
+  // Link Bunny dạng /play/ → đổi sang /embed/ để nhúng đúng trình phát
+  function fixBunny() {
+    document.querySelectorAll('iframe[src*="mediadelivery.net/play/"]').forEach(function (f) {
+      f.src = f.src.replace('/play/', '/embed/');
+    });
+  }
   function start() {
+    new MutationObserver(fixBunny).observe(document.body, { childList: true, subtree: true });
     var v = document.getElementById('view-learn'); if (!v) return;
     new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) if (ms[i].target.id !== 'quizHint' && !(ms[i].target.closest && ms[i].target.closest('#quizHint'))) { sched(); return; } })
       .observe(v, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
