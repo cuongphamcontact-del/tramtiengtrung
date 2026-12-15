@@ -11,3 +11,14 @@ window.SITE_CONFIG = {
   // Sản phẩm của ZiZi không bán trên TRẠM (ẩn khỏi trang bán hàng)
   HIDE_SLUGS: ['hsk1-truc-tiep','hsk2-truc-tiep','hsk3','hsk4','hsk5','hsk6']   // Pixel Facebook riêng cho TRẠM (để trống nếu chưa có; cũng sửa được trong trang quản trị → Tracking)
 };
+
+/* Ẩn giá cho tới khi tải xong giá thật từ Supabase (tránh nháy giá cũ) */
+(function () {
+  var d = document.documentElement; d.classList.add('tram-pl');
+  var done = function () { d.classList.remove('tram-pl'); };
+  var t0 = Date.now(), iv = setInterval(function () {
+    var ok = false;
+    try { ok = products && products.length && typeof products[0].id === 'string'; } catch (e) {}
+    if (ok || Date.now() - t0 > 5000) { clearInterval(iv); setTimeout(done, 60); }
+  }, 80);
+})();

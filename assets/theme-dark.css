@@ -409,3 +409,4 @@ select option,select optgroup{background:#10131D;color:#F3F4F8}
 .toast.success{background:#14532D!important;border-color:#22C55E!important;color:#fff!important}
 .toast.error,.toast.err{background:#7F1D1D!important;border-color:#F87171!important}
 #lessonQuiz{margin:18px 0 6px!important}
+.tram-pl .price,.tram-pl .fc-price,.tram-pl [id*="Price"],.tram-pl [id*="price"],.tram-pl .pc-price{visibility:hidden!important}
