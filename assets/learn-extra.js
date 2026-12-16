@@ -38,3 +38,9 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+/* Đường dẫn thật cho chính sách: /#chinh-sach/<tên> */
+(function () {
+  function route() { var m = location.hash.match(/^#chinh-sach\/(\w+)/); if (m && typeof openPolicy === 'function') try { openPolicy(m[1]); } catch (e) {} }
+  window.addEventListener('hashchange', route);
+  if (document.readyState === 'complete') setTimeout(route, 300); else window.addEventListener('load', function () { setTimeout(route, 300); });
+})();
