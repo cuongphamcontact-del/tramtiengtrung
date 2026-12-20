@@ -38,3 +38,15 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+/* Link sản phẩm có ảnh xem trước khi chia sẻ: thanh địa chỉ hiện /sp/<slug>/ */
+(function () {
+  var S = ['hsk1','hsk2','combo','bo-thu','tai-lieu-5000-tu','hoc-5000-tu-online','tieng-trung-khu-cong-nghiep'];
+  function sync() {
+    try {
+      var m = location.hash.match(/^#sp\/([\w-]+)/);
+      if (m && S.indexOf(m[1]) >= 0) { var p = '/sp/' + m[1] + '/'; if (location.pathname !== p) history.replaceState(history.state, '', p + location.search + location.hash); }
+      else if (location.pathname.indexOf('/sp/') === 0) history.replaceState(history.state, '', '/' + location.search + location.hash);
+    } catch (e) {}
+  }
+  window.addEventListener('hashchange', sync); setTimeout(sync, 800);
+})();
