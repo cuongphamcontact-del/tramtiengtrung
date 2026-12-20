@@ -50,3 +50,19 @@
   }
   window.addEventListener('hashchange', sync); setTimeout(sync, 800);
 })();
+/* Ô "Nâng cấp lên Combo": tiết kiệm tính trên GIÁ GỐC của HSK1 + HSK2 */
+(function () {
+  function num(s) { return +String(s || '').replace(/[^\d]/g, '') || 0; }
+  function fix() {
+    try {
+      var el = document.querySelector('.combo-up-in .cu-t small'); if (!el || typeof products === 'undefined') return;
+      var g = function (s) { for (var i = 0; i < products.length; i++) if (products[i].slug === s) return products[i]; };
+      var a = g('hsk1'), b = g('hsk2'), c = g('combo'); if (!a || !b || !c) return;
+      var save = num(a.wasLabel || a.priceLabel) + num(b.wasLabel || b.priceLabel) - (c.price || 0);
+      if (save <= 0) return;
+      var t = 'Học trọn lộ trình 0 → HSK2 · tiết kiệm ' + save.toLocaleString('vi-VN') + 'đ so với giá gốc 2 khoá';
+      if (el.textContent !== t) el.textContent = t;
+    } catch (e) {}
+  }
+  new MutationObserver(fix).observe(document.documentElement, { childList: true, subtree: true });
+})();
